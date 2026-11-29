@@ -76,9 +76,10 @@ batch 48，输入 128 / 输出 128，greedy、无 padding。下表为每项 **n=
 | `experimental/fused_reduce_v2` | 新精确归约融合；本轮仅 B48、128 入 / 128 出通过完整请求复测 |
 | `strategies/generic` | Dense-layout GDN 研究路径；部分测试点存在性能回退 |
 | `experimental/direct_state` | 直接状态写回研究；历史完整请求等价失败尚未解决，未准入 |
+| [`experimental/vllm_metax_serving`](experimental/vllm_metax_serving/C500_W8A8_AR.md) | 单卡 Qwen 27B 的可选 vLLM-MetaX W8A8、Prefill wave 与原生 Decode Graph；不替换 Lab 默认路线 |
 
-当前 GPU 路径使用 Linux、Python 3.10、MetaX 构建的 PyTorch 2.8 / Triton 3.0，以及 Transformers 5.3.0；
-精确版本以冻结配置为准。新的 SDK、模型、batch、上下文、padding、多模态、多卡或并发请求均需重新验证。
+默认 HF 路径使用 Linux、Python 3.10、MetaX 构建的 PyTorch 2.8 / Triton 3.0，以及 Transformers 5.3.0；
+精确版本以冻结配置为准。可选 vLLM-MetaX 实验使用独立环境，版本见对应安装说明。新的 SDK、模型、batch、上下文、padding、多模态、多卡或并发请求均需重新验证。
 
 **已知限制：** 已记录原生基线自身复测不一致的情况；B1 新候选没有合格端到端成绩，B8 未进行本轮完整请求测试。
 失败、回退和未测试项不会记为 0 token/s，也不会因短测试通过而覆盖完整请求失败。

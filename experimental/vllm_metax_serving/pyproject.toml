@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c500-lab-serving"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Opt-in W8A8 weights and Gemma Prefill provider for the C500 lab"
+license = {text = "MIT"}
+
+[project.entry-points."vllm.general_plugins"]
+c500_projection_overlay = "w8a8_projection_overlay:register_vllm"
+
+[project.scripts]
+c500-w8a8-checkpoint = "w8a8_checkpoint:main"
+c500-projection-overlay = "w8a8_projection_overlay_build:main"
+c500-graph-config = "lab_concurrency_policy:main"
+
+[tool.setuptools]
+py-modules = [
+    "c500_projection_contract", "w8a8_projection_overlay",
+    "w8a8_projection_overlay_build", "w8a8_checkpoint",
+    "c500_gemma_prefill", "c500_gemma_exact", "c500_gemma_wave",
+    "lab_concurrency_policy",
+]
