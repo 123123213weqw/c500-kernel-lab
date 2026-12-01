@@ -68,6 +68,8 @@ batch 48，输入 128 / 输出 128，greedy、无 padding。下表为每项 **n=
 
 另见 [Qwen3.8-27B 单卡同机实验归档](results/2026-11-27-qwen38-c500/README.md)：自有 BF16 与 Issue #86 的独立引擎和 vLLM 对照分别统计，不改上面的 Qwen3.5-27B 基准。
 
+[OpenGrow #103 原生 BF16 AR reference](results/reference/issue103-c500-qwen38-bf16-ar-v1/README.md) 固定了 Qwen3.8-27B 单卡 HTTP/SSE 的 512/4096 × C1/C8/C32 性能分母，附逐轮、逐请求证据与[复跑口径](docs/ISSUE103_REFERENCE.md)。它与上面的进程内成绩不直接对比。
+
 ## 支持范围
 
 | 组件 | 定位与当前边界 |
